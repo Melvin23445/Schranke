@@ -1,0 +1,22 @@
+import cadquery as cq
+
+# Parameters
+height = 600      # mm
+width = 40        # mm
+depth = 40        # mm
+
+def build_laser_grid(gap, filename):
+    # Base column shape
+    column = cq.Workplane("XY").box(width, depth, height)
+
+    sender = column.translate((-gap/2, 0, height/2))
+    receiver = column.translate((gap/2, 0, height/2))
+
+    model = sender.union(receiver)
+
+    cq.exporters.export(model, filename)
+    print(f"Exported: {filename}")
+
+# Build both variants
+build_laser_grid(730,  "lichtgitter_730mm.step")
+build_laser_grid(1220, "lichtgitter_1220mm.step")
